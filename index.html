@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twins MedCare Institute - Anonymous Suggestion Box</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 128, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a6dcc, #0d4d9c);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .privacy-highlight {
+            background-color: #e7f2ff;
+            border: 2px solid #1a6dcc;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .privacy-highlight i {
+            color: #0d4d9c;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background-color: #f0f8ff;
+            border-left: 5px solid #1a6dcc;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .info-box h3 {
+            color: #0d4d9c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-container {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: #1a6dcc;
+            box-shadow: 0 0 0 2px rgba(26, 109, 204, 0.2);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            margin-top: 4px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            background-color: #1a6dcc;
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            background-color: #0d4d9c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 77, 156, 0.3);
+        }
+        
+        .reset-btn {
+            background-color: #f0f0f0;
+            color: #555;
+            flex: 1;
+        }
+        
+        .reset-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .success {
+            background-color: #e7f7ef;
+            color: #0a6c3d;
+            border-left: 5px solid #0a6c3d;
+        }
+        
+        .error {
+            background-color: #fde8e8;
+            color: #c81e1e;
+            border-left: 5px solid #c81e1e;
+        }
+        
+        .loading {
+            background-color: #e7f2ff;
+            color: #0d4d9c;
+            border-left: 5px solid #0d4d9c;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .privacy-note {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+        
+        .how-it-works {
+            margin-top: 30px;
+            background-color: #f8fbff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px dashed #1a6dcc;
+        }
+        
+        .how-it-works h3 {
+            color: #0d4d9c;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .step-number {
+            background-color: #1a6dcc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-comment-medical"></i>
+            </div>
+            <h1>Anonymous Suggestion Box</h1>
+            <p class="subtitle">Twins MedCare Institute values your feedback. Share your suggestions, concerns, or ideas completely anonymously.</p>
+        </header>
+        
+        <div class="content">
+            <div class="privacy-highlight">
+                <i class="fas fa-user-secret"></i>
+                <h3>100% Anonymous Submission</h3>
+                <p>Your identity is completely protected. We use a secure third-party service (Formspree) that strips all identifying information before forwarding to our email.</p>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                <p>This form is designed for <strong>completely anonymous submissions</strong>. No personal information (name, email, IP address, browser details) is collected or forwarded to Twins MedCare Institute. Your privacy is our priority.</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="suggestionForm">
+                    <div class="form-group">
+                        <label for="category">Category (Optional)</label>
+                        <select id="category" name="category">
+                            <option value="">Select a category</option>
+                            <option value="suggestion">Suggestion for Improvement</option>
+                            <option value="concern">Concern or Issue</option>
+                            <option value="compliment">Compliment</option>
+                            <option value="facility">Facility Feedback</option>
+                            <option value="staff">Staff Feedback</option>
+                            <option value="safety">Safety Concern</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="message" placeholder="Please share your suggestion, concern, or feedback here..." required></textarea>
+                        <div class="char-count"><span id="charCount">0</span>/2000 characters</div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="acknowledge" name="acknowledge" required>
+                        <label for="acknowledge">I understand that this submission is completely anonymous and will be sent securely to Twins MedCare Institute</label>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Send Anonymously
+                        </button>
+                        <button type="reset" class="reset-btn">
+                            <i class="fas fa-redo"></i> Clear Form
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+            
+            <div class="how-it-works">
+                <h3><i class="fas fa-shield-alt"></i> How Anonymity Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <p>You submit your message through this secure form</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <p>Formspree removes all identifying information</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <p>Only your message (no sender info) is emailed to our institute</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="privacy-note">
+                <i class="fas fa-lock"></i> Powered by Formspree for maximum privacy protection. No cookies, no tracking.
+            </p>
+        </div>
+        
+        <footer>
+            <p>Twins MedCare Institute &copy; <span id="currentYear"></span></p>
+            <p>Contact: twinsmedcareinstitute@gmail.com</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Character counter for message textarea
+            const messageTextarea = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            
+            messageTextarea.addEventListener('input', function() {
+                const currentLength = this.value.length;
+                charCount.textContent = currentLength;
+                
+                // Optional: Change color when approaching limit
+                if (currentLength > 1800) {
+                    charCount.style.color = '#c81e1e';
+                    charCount.style.fontWeight = 'bold';
+                } else if (currentLength > 1500) {
+                    charCount.style.color = '#e6a600';
+                    charCount.style.fontWeight = 'bold';
+                } else {
+                    charCount.style.color = '#777';
+                    charCount.style.fontWeight = 'normal';
+                }
+            });
+            
+            // Form submission handler
+            document.getElementById('suggestionForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const category = document.getElementById('category').value;
+                const message = document.getElementById('message').value;
+                const submitBtn = document.getElementById('submitBtn');
+                
+                // Validate message
+                if (message.trim().length < 5) {
+                    showStatus('Please enter a meaningful message (at least 5 characters).', 'error');
+                    return;
+                }
+                
+                if (message.length > 2000) {
+                    showStatus('Message is too long. Please limit to 2000 characters.', 'error');
+                    return;
+                }
+                
+                // Disable submit button to prevent multiple submissions
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                
+                // Show sending status
+                showStatus('Sending your anonymous message securely...', 'loading');
+                
+                try {
+                    // Using Formspree for truly anonymous submissions
+                    // This endpoint forwards to your email without revealing sender info
+                    const formspreeEndpoint = "https://formspree.io/f/xoqgzwqb";
+                    
+                    const formData = new FormData();
+                    formData.append('category', category || 'Not specified');
+                    formData.append('message', message);
+                    formData.append('_subject', `Anonymous Feedback: ${category ? getCategoryText(category) : 'General'}`);
+                    formData.append('_replyto', 'noreply@anonymous.twinsmedcare'); // Dummy email
+                    formData.append('_cc', 'twinsmedcareinstitute@gmail.com');
+                    
+                    const response = await fetch(formspreeEndpoint, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        },
+                        mode: 'cors'
+                    });
+                    
+                    if (response.ok) {
+                        showStatus('✓ Your message has been sent anonymously! Thank you for your feedback.', 'success');
+                        
+                        // Reset form after successful submission
+                        setTimeout(() => {
+                            document.getElementById('suggestionForm').reset();
+                            charCount.textContent = '0';
+                            charCount.style.color = '#777';
+                            charCount.style.fontWeight = 'normal';
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Anonymously';
+                        }, 3000);
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                    
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    
+                    // Fallback method - provide alternative contact
+                    showStatus('Unable to send via secure form. Please email your feedback directly to twinsmedcareinstitute@gmail.com (from a temporary email for anonymity).', 'error');
+                    
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Anonymously';
+                }
+            });
+            
+            // Reset button handler
+            document.querySelector('.reset-btn').addEventListener('click', function() {
+                charCount.textContent = '0';
+                charCount.style.color = '#777';
+                charCount.style.fontWeight = 'normal';
+                
+                // Hide any status messages
+                document.getElementById('statusMessage').style.display = 'none';
+                
+                // Re-enable submit button if it was disabled
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Send Anonymously';
+            });
+            
+            // Helper function to get category text
+            function getCategoryText(categoryValue) {
+                const categoryMap = {
+                    'suggestion': 'Suggestion',
+                    'concern': 'Concern',
+                    'compliment': 'Compliment',
+                    'facility': 'Facility',
+                    'staff': 'Staff',
+                    'safety': 'Safety',
+                    'other': 'Other'
+                };
+                
+                return categoryMap[categoryValue] || 'General';
+            }
+            
+            // Function to show status messages
+            function showStatus(message, type) {
+                const statusEl = document.getElementById('statusMessage');
+                statusEl.textContent = message;
+                statusEl.className = `status-message ${type}`;
+                statusEl.style.display = 'block';
+                
+                // Scroll to status message
+                statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+    </script>
+</body>
+</html>
