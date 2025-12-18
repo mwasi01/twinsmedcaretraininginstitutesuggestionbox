@@ -33,11 +33,58 @@
         header {
             background: linear-gradient(135deg, #1a6dcc, #0d4d9c);
             color: white;
-            padding: 30px;
+            padding: 20px 30px;
             text-align: center;
+            position: relative;
         }
         
-        .logo {
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .institute-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            background-color: white;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+        
+        .logo-text {
+            text-align: left;
+        }
+        
+        .logo-text h2 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: #e6f0ff;
+        }
+        
+        .form-logo {
             font-size: 2.5rem;
             margin-bottom: 10px;
         }
@@ -238,13 +285,27 @@
             margin-top: 5px;
         }
         
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .institute-logo {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .logo-text {
+                text-align: center;
+            }
+            
             .container {
                 border-radius: 10px;
             }
             
             header {
-                padding: 20px;
+                padding: 15px;
             }
             
             h1 {
@@ -257,6 +318,28 @@
             
             .button-group {
                 flex-direction: column;
+            }
+            
+            .logo-container {
+                padding: 10px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-img {
+                height: 40px;
+            }
+            
+            .logo-text h2 {
+                font-size: 1.3rem;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
             }
         }
         
@@ -306,11 +389,26 @@
 <body>
     <div class="container">
         <header>
-            <div class="logo">
-                <i class="fas fa-comment-medical"></i>
+            <div class="header-content">
+                <div class="institute-logo">
+                    <div class="logo-container">
+                        <!-- Replace with your actual logo URL or base64 image -->
+                        <img src="twins.png" alt="Twins MedCare Institute Logo" class="logo-img">
+                    </div>
+                    <div class="logo-text">
+                        <h2>Twins MedCare Institute</h2>
+                        <p>Quality Healthcare Services</p>
+                    </div>
+                </div>
+                
+                <div style="flex-grow: 1; max-width: 600px;">
+                    <div class="form-logo">
+                        <i class="fas fa-comment-medical"></i>
+                    </div>
+                    <h1>Anonymous Suggestion Box</h1>
+                    <p class="subtitle">Twins MedCare Institute values your feedback. Share your suggestions, concerns, or ideas completely anonymously.</p>
+                </div>
             </div>
-            <h1>Anonymous Suggestion Box</h1>
-            <p class="subtitle">Twins MedCare Institute values your feedback. Share your suggestions, concerns, or ideas completely anonymously.</p>
         </header>
         
         <div class="content">
